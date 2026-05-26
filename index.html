@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Salão karol</title>
+</head>
+
+<body>
+    <div class="particulas"></div>
+
+    <nav class="navegacao">
+        <ul class="menu">
+            <li><a href="#inicio" class="menu-link">Início</a></li>
+            <li><a href="#sobre" class="menu-link">Sobre</a></li>
+            <li><a href="#servicos" class="menu-link">Serviços</a></li>
+            <li><a href="#contatos" class="menu-link">Contato</a></li>
+        </ul>
+    </nav>
+
+    <main id="inicio" class="cabecalho">
+        <img src="./img/logo.jpeg" alt="logo do salão karol" class="foto-perfil">
+        <h1>Salão Karol</h1>
+        <p class="cabecalho-sub-titulo">O salão perfeito para dar um upgrade na sua beleza!</p>
+    </main>
+
+    <section id="sobre" class="sobre">
+        <h2 class="sobre-titulo">Sobre mim</h2>
+        <div class="sobre-caixa">
+            <p class="sobre-paragrafo">"O meu nome é Karol, sou uma trancista africana apaixonada pela arte das tranças
+                e pela valorização da beleza preta.
+                Cada trabalho que faço é realizado com cuidado, respeito e dedicação aos fios naturais, preservando a
+                saúde do cabelo e a autoestima de cada cliente.<br>
+                Sou conhecida pela agilidade nas tranças sem abrir mão da qualidade e do conforto. Meu objetivo é que
+                cada mulher saia do salão se sentindo ainda mais linda, poderosa e confiante.
+                Mais do que penteados, entrego beleza, identidade e representatividade através das tranças👑✨."
+            </p>
+        </div>
+    </section>
+
+    <section id="servicos" class="servicos">
+        <h2 class="servicos-titulo">Meus Serviços</h2>
+        <div class="servicos-caixa">
+
+            <div class="servicos-card">
+                <img src="./img/trança1.jpg" alt="foto de tranças" class="foto-servico">
+                <h3 class="info-servicos">Tranças Nagô</h3>
+                <p class="paragrafo-servicos">Traços marcantes que unem elegância, tradição e personalidade em cada trança.</p>
+            </div>
+
+            <div class="servicos-card">
+                <img src="./img/trança2.jpg" alt="foto de tranças" class="foto-servico">
+                <h3 class="info-servicos">Box Braids</h3>
+                <p class="paragrafo-servicos">Estilo que atravessa tendências e transforma cada fio em presença.</p>
+            </div>
+
+            <div class="servicos-card">
+                <img src="./img/trança3.jpg" alt="foto de tranças" class="foto-servico">
+                <h3 class="info-servicos">Tranças Nagô</h3>
+                <p class="paragrafo-servicos">Leveza, atitude e um visual que carrega liberdade em cada detalhe.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contatos" class="contatos">
+        <h2 class="contatos-titulo">Entre em Contato</h2>
+
+        <form class="formulario-contato" id="formulario" onsubmit="enviarWhatsapp(event)">
+            <div class="grupo-form">
+                <input placeholder="Nome" class="campo-form" id="nome">
+            </div>
+            <div class="grupo-form">
+                <textarea class="campo-form" placeholder="Digite a sua mensagem" rows="6" id="mensagem"></textarea>
+            </div>
+            <button type="submit" class="botao-form">Enviar para Whatsapp</button>
+        </form>
+
+    </section>
+
+    <script>
+        function enviarWhatsapp(event) {
+            event.preventDefault();
+            const nome = document.getElementById('nome').value;
+            const mensagem = document.getElementById('mensagem').value;
+            const telefone = '5511954703778';
+
+            const text = `Olá, meu nome é ${nome}, ${mensagem}`;
+            const msgFormatada = encodeURIComponent(text);
+
+            const url = `https://wa.me/${telefone}?text=${msgFormatada}`;
+
+            window.open(url, '_blank');
+        }
+    </script>
+
+</body>
+
+</html>
